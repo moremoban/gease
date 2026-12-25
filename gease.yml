@@ -3,11 +3,11 @@ full_name: "gITHUB RELease"
 organisation: "moremoban"
 author: "C. W."
 contact: "wangc_2011@hotmail.com"
-company: "Onni Software Ltd."
-version: "0.0.11"
-current_version: 0.0.11
-release: "0.0.11"
-copyright_year: 2017-2020
+company: "C. W."
+version: "0.0.12"
+current_version: 0.0.12
+release: "0.0.12"
+copyright_year: 2017-2025
 command_line_interface: gease
 entry_point: "gease.main:main"
 entry_points:
