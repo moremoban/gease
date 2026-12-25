@@ -61,7 +61,10 @@ class EndPoint(object):
         json_reply = self.__client.get(self.url)
         contributors = []
         for user in json_reply:
-            user_details = self.__client.get(user["url"])
+            try:
+                user_details = self.__client.get(user["url"])
+            except Exception:
+                continue
             user_name = user_details["name"]
             if user_name is None:
                 user_details["name"] = user["login"]
