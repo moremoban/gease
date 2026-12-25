@@ -6,7 +6,6 @@ jobs:
     name: synchronize templates via moban
     permissions:
       contents: write
-      workflows: write
     steps:
     - uses: actions/checkout@v4
       with:
