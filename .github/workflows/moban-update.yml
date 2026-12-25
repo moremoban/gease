@@ -4,24 +4,26 @@ jobs:
   run_moban:
     runs-on: ubuntu-latest
     name: synchronize templates via moban
+    permissions:
+      contents: write
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v4
       with:
         ref: ${{ github.head_ref }}
     - name: Set up Python
-      uses: actions/setup-python@v1
+      uses: actions/setup-python@v5
       with:
-        python-version: '3.7'
+        python-version: '3.12'
     - name: check changes
       run: |
-        pip install moban gitfs2 pypifs moban-jinja2-github moban-ansible
+        pip install "setuptools<80"
+        # Jinja2 2.11.x requires MarkupSafe<2.1 (soft_unicode was removed in 2.1+)
+        pip install "MarkupSafe<2.1" moban gitfs2 pypifs moban-jinja2-github moban-ansible ruamel.yaml
         moban
         git status
         git diff --exit-code
     - name: Auto-commit
       if: failure()
-      uses: docker://cdssnc/auto-commit-github-action
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      uses: stefanzweifel/git-auto-commit-action@v5
       with:
-        args: This is an auto-commit
+        commit_message: This is an auto-commit

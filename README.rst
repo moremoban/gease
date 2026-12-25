@@ -2,8 +2,6 @@
 gease - gITHUB RELease
 ================================================================================
 
-.. image:: https://api.travis-ci.org/moremoban/gease.svg
-   :target: http://travis-ci.org/moremoban/gease
 
 .. image:: https://codecov.io/github/moremoban/gease/coverage.png
    :target: https://codecov.io/github/moremoban/gease
@@ -11,7 +9,7 @@ gease - gITHUB RELease
    :target: https://pypi.org/project/gease
 
 .. image:: https://pepy.tech/badge/gease/month
-   :target: https://pepy.tech/project/gease/month
+   :target: https://pepy.tech/project/gease
 
 .. image:: https://img.shields.io/github/stars/moremoban/gease.svg?style=social&maxAge=3600&label=Star
     :target: https://github.com/moremoban/gease/stargazers

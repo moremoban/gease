@@ -1,12 +1,13 @@
 """
-    contributors
-    ~~~~~~~~~~~~~
-    get a list of contributors
+contributors
+~~~~~~~~~~~~~
+get a list of contributors
 
-    :copyright: (c) 2020 by Onni Software Ltd.
-    :license: MIT License, see LICENSE for more details
+:copyright: (c) 2020 by Onni Software Ltd.
+:license: MIT License, see LICENSE for more details
 
 """
+
 import sys
 
 import crayons
@@ -60,7 +61,10 @@ class EndPoint(object):
         json_reply = self.__client.get(self.url)
         contributors = []
         for user in json_reply:
-            user_details = self.__client.get(user["url"])
+            try:
+                user_details = self.__client.get(user["url"])
+            except Exception:
+                continue
             user_name = user_details["name"]
             if user_name is None:
                 user_details["name"] = user["login"]
