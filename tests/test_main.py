@@ -50,6 +50,45 @@ class TestMain:
                 tag_name=TEST_TAG, name=TEST_TAG, body=DEFAULT_RELEASE_MESSAGE
             )
 
+    def test_target_branch(self):
+        args = ["gease", "--target", "master", "repo", TEST_TAG]
+        with mock.patch.object(sys, "argv", args):
+            main()
+        self.fake_release.assert_called_once_with(mock.ANY, "repo")
+        self.fake_release.return_value.publish.assert_called_once_with(
+            tag_name=TEST_TAG,
+            name=TEST_TAG,
+            body=DEFAULT_RELEASE_MESSAGE,
+            target_commitish="master",
+        )
+
+    def test_target_with_release_message(self):
+        args = ["gease", "--target=release/1.x", "repo", TEST_TAG, "fix", "it"]
+        with mock.patch.object(sys, "argv", args):
+            main()
+        self.fake_release.return_value.publish.assert_called_once_with(
+            tag_name=TEST_TAG,
+            name=TEST_TAG,
+            body="fix it",
+            target_commitish="release/1.x",
+        )
+
+    def test_target_in_message_is_literal(self):
+        with mock.patch.object(sys, "argv", SHORT_ARGS + ["--target", "main"]):
+            main()
+        self.fake_release.return_value.publish.assert_called_once_with(
+            tag_name=TEST_TAG, name=TEST_TAG, body="--target main"
+        )
+
+    @pytest.mark.parametrize(
+        "args", [["--target"], ["--target=", "repo", TEST_TAG]]
+    )
+    def test_missing_target(self, args):
+        with mock.patch.object(sys, "argv", ["gease"] + args):
+            with pytest.raises(SystemExit):
+                main()
+        self.fake_release.assert_not_called()
+
     def test_custom_release_message(self):
         release_message = ["hello", "world", "you", "see", "it"]
         create_method = mock.MagicMock(
