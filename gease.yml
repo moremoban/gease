@@ -4,9 +4,9 @@ organisation: "moremoban"
 author: "C. W."
 contact: "wangc_2011@hotmail.com"
 company: "C. W."
-version: "0.0.12"
-current_version: 0.0.12
-release: "0.0.12"
+version: "0.0.13"
+current_version: 0.0.13
+release: "0.0.13"
 copyright_year: 2017-2025
 command_line_interface: gease
 entry_point: "gease.main:main"
