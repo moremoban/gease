@@ -63,7 +63,11 @@ class EndPoint(object):
         for user in json_reply:
             try:
                 user_details = self.__client.get(user["url"])
-            except Exception:
+            except exceptions.UrlNotFound as e:
+                print(f"Warning: {e}. Skipping user {user['login']}.")
+                continue
+            except exceptions.Forbidden as e:
+                print(f"Warning: {e}. Skipping user {user['login']}.")
                 continue
             user_name = user_details["name"]
             if user_name is None:
