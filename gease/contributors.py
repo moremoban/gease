@@ -66,6 +66,9 @@ class EndPoint(object):
             except exceptions.UrlNotFound as e:
                 print(f"Warning: {e}. Skipping user {user['login']}.")
                 continue
+            except exceptions.Forbidden as e:
+                print(f"Warning: {e}. Skipping user {user['login']}.")
+                continue
             user_name = user_details["name"]
             if user_name is None:
                 user_details["name"] = user["login"]
