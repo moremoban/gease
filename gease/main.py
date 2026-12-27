@@ -9,6 +9,7 @@ Make github release at command line
 
 """
 
+import getopt
 import sys
 
 import crayons
@@ -25,36 +26,47 @@ Usage: %s
 
 where:
 
-   release message is optional. It could be a quoted string or space separate
-   string
+   --target selects the branch or commit SHA for a new tag. GitHub uses
+   the default branch if omitted and leaves existing tags unchanged.
+   The release message is optional and may contain spaces.
 
 Examples:
 
-   gs gease v0.0.1 first great release
-   gs gease v0.0.2 "second great release"
+   gease myrepo v0.0.1 first great release
+   gease --target master myrepo v0.0.2 "second great release"
 """ % (
     crayons.yellow("gease " + __description__),
     crayons.magenta(__version__, bold=True),
-    crayons.yellow("gs repo tag [release message]", bold=True),
+    crayons.yellow(
+        "gease [--target REF] repo tag [release message]", bold=True
+    ),
 )
 
 
 def main():
-    if len(sys.argv) < 3:
-        if len(sys.argv) == 2:
+    try:
+        options, args = getopt.getopt(sys.argv[1:], "", ["target="])
+    except getopt.GetoptError as exc:
+        fatal(str(exc))
+
+    if len(args) < 2:
+        if args or options:
             error(constants.NOT_ENOUGH_ARGS)
         print(HELP)
         sys.exit(-1)
 
-    repo = sys.argv[1]
-    tag = sys.argv[2]
-    msg = " ".join(sys.argv[3:])
+    repo, tag = args[:2]
+    msg = " ".join(args[2:]) or constants.DEFAULT_RELEASE_MESSAGE
+    release_data = dict(tag_name=tag, name=tag, body=msg)
+    for option, target in options:
+        if option == "--target":
+            if not target.strip():
+                fatal("--target requires a branch or commit SHA")
+            release_data["target_commitish"] = target
     try:
         user = get_default_user()
-        if len(msg) == 0:
-            msg = constants.DEFAULT_RELEASE_MESSAGE
         release = EndPoint(user, repo)
-        url = release.publish(tag_name=tag, name=tag, body=msg)
+        url = release.publish(**release_data)
         print(constants.MESSAGE_FMT_RELEASED % crayons.green(url))
     except exceptions.RepoNotFoundError:
         fatal("%s does not exist!" % repo)

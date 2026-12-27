@@ -72,19 +72,16 @@ Command Line
 
 ::
 
-   gease simply makes a git release using github api v3. version 0.0.1
+   Usage: gease [--target REF] repo tag [release message]
 
-   Usage: gs repo tag [release message]
-
-   where:
-
-      release message is optional. It could be a quoted string or space separate
-	  string
+   --target selects the branch or commit SHA for a new tag. GitHub uses
+   the default branch if omitted and leaves existing tags unchanged.
+   The release message is optional and may contain spaces.
 
    Examples:
 
-      gs gease v0.0.1 first great release
-      gs gease v0.0.2 "second great release"
+      gease myrepo v0.0.1 first great release
+      gease --target master myrepo v0.0.2 "second great release"
 
 
 
